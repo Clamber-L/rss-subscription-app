@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "modao-proto-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modao-mcp/modao-proto-mcp",
+        "--token=a7cec6431f642e05dea9ad260dd0ad73",
+        "--url=https://modao.cc"
+      ]
+    }
+  }
+}

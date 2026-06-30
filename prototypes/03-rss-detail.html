@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSS 详情 - RSS Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            height: 44px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            border-bottom: 1px solid #E5E5E5;
+        }
+
+        .back-btn {
+            font-size: 16px;
+            color: #4F7CF7;
+            cursor: pointer;
+        }
+
+        .share-btn {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        /* 内容区域 */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .article-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .article-meta {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .article-body {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .article-body p {
+            margin-bottom: 16px;
+        }
+
+        .article-body h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin: 24px 0 12px;
+        }
+
+        .article-body ul {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .article-body li {
+            margin-bottom: 8px;
+        }
+
+        /* 底部操作栏 */
+        .action-bar {
+            height: 64px;
+            background: white;
+            border-top: 1px solid #E5E5E5;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 16px;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .action-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .action-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .action-btn.favorited .action-label {
+            color: #FF5B5B;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <!-- 导航栏 -->
+        <div class="navbar">
+            <div class="back-btn">← 返回</div>
+            <svg class="share-btn" viewBox="0 0 24 24" fill="none" stroke="#4F7CF7" stroke-width="2">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                <polyline points="16 6 12 2 8 6"/>
+                <line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="content">
+            <h1 class="article-title">React 19 正式发布，带来全新的编译器优化</h1>
+            <div class="article-meta">
+                <span>TechCrunch</span>
+                <span>|</span>
+                <span>2024年6月30日</span>
+                <span>|</span>
+                <span>2小时前</span>
+            </div>
+            <div class="article-body">
+                <p>React 团队今天宣布正式发布 React 19 版本，这是自 React 18 以来最重大的一次更新。新版本引入了革命性的编译器优化技术，可以自动优化组件渲染性能，无需开发者手动进行性能优化。</p>
+
+                <h3>主要新特性</h3>
+                <ul>
+                    <li><strong>React Compiler</strong>：全新的编译器可以自动分析和优化组件，减少不必要的重新渲染</li>
+                    <li><strong>Server Actions</strong>：简化服务器端数据交互的新 API</li>
+                    <li><strong>Improved Suspense</strong>：更强大的异步数据加载支持</li>
+                    <li><strong>Asset Loading</strong>：智能的资源预加载机制</li>
+                </ul>
+
+                <h3>性能提升</h3>
+                <p>根据 React 团队的测试数据，使用新编译器优化后的应用性能平均提升 40%，某些场景下甚至可以达到 70% 的性能提升。这意味着开发者可以专注于业务逻辑，而不必过度关注性能优化细节。</p>
+
+                <h3>迁移建议</h3>
+                <p>React 19 保持了良好的向后兼容性，大多数 React 18 应用可以平滑升级。不过 React 团队建议：</p>
+                <ul>
+                    <li>先在开发环境中测试新版本</li>
+                    <li>逐步启用新的编译器特性</li>
+                    <li>关注性能监控指标</li>
+                    <li>参考官方迁移指南进行调整</li>
+                </ul>
+
+                <p>React 19 的发布标志着 React 生态系统进入了一个新的阶段，为开发者带来了更好的开发体验和更优秀的应用性能。</p>
+            </div>
+        </div>
+
+        <!-- 底部操作栏 -->
+        <div class="action-bar">
+            <div class="action-btn favorited">
+                <svg class="action-icon" viewBox="0 0 24 24" fill="#FF5B5B" stroke="#FF5B5B" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <div class="action-label">已收藏</div>
+            </div>
+            <div class="action-btn">
+                <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2">
+                    <circle cx="18" cy="5" r="3"/>
+                    <circle cx="6" cy="12" r="3"/>
+                    <circle cx="18" cy="19" r="3"/>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                </svg>
+                <div class="action-label">分享</div>
+            </div>
+            <div class="action-btn">
+                <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                <div class="action-label">浏览器</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__modao__gen_html",
+      "mcp__modao__gen_description",
+      "Bash(npx -y @modao-mcp/modao-proto-mcp --token=de54e03c38d54be564a587dc594bfa42 --url=https://modao.cc --help)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "modao"
+  ]
+}
